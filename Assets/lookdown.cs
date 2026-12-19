@@ -29,10 +29,10 @@ public class lookdown : MonoBehaviour, IPointerEnterHandler
         
         if (door)
         {
-            blue += Time.deltaTime;
-            move.transform.position = Vector3.MoveTowards(move.transform.position, orig, easeInOutQuart(blue));
+            blue += 0.9f*Time.deltaTime;
+            move.transform.position = Vector3.Lerp(move.transform.position, orig, easeInOutQuart(blue));
         }
-        if ((blue) >= 0.6f)
+        if ( easeInOutQuart(blue) >= 0.8f)
         {
             draw2.SetActive(true);
             Cursor.visible = false;
@@ -48,10 +48,10 @@ public class lookdown : MonoBehaviour, IPointerEnterHandler
     }
 
     float easeInOutQuart(float x) {
-        if (x < 1)
-            return x < 0.5 ? 8 * x * x * x * x : 1 - Mathf.Pow(-2 * x + 2, 4) / 2;
+        if (x < 1f)
+            return x < 0.5f ? 8f * x * x * x * x : 1f - Mathf.Pow(-2f * x + 2f, 4f) / 2f;
         else
-            return 1;
+            return 1f;
     }
 
 

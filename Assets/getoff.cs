@@ -21,6 +21,7 @@ public float s1 = 0;
     public GameObject[] disable;
     public ChangePage gett;
     public GameObject enable;
+    bool set=false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -73,12 +74,21 @@ public float s1 = 0;
             }
             
         }
-        if (f)
+        if (set)
         {
             if (Input.GetMouseButtonUp(0))
             {
+                set=false;
+                door = false;
+            }
+        }
+        if (f)
+        {
+            
+            if (j.no == false)
+            {
+                door=false;
                 f=false;
-                        //door = false;
             }
         }
     }
@@ -90,7 +100,13 @@ public float s1 = 0;
         }
         else
         {
-            f=true; 
+            if(j.no==true){
+            f=true;
+            }
+            else
+            {
+                set=true;
+            }
             
         }
     }
@@ -103,5 +119,16 @@ public float s1 = 0;
         door = true;
         }
     }
+
+    public void thereischeckingifbuttoniscurrentlypressed()
+    {
+        if (j.no == false)
+        {
+        print("door true");
+        door = true;
+        }
+    }
+
+
 
 }

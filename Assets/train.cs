@@ -9,6 +9,7 @@ public class train : MonoBehaviour
     public TextMeshProUGUI stop;
     public TextMeshProUGUI numberstop;
     public TextMeshProUGUI button;
+    public getoff huh;
     public bool no=true;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -29,6 +30,7 @@ public class train : MonoBehaviour
             if(no){
             number++;
             no=false;
+            huh.thereischeckingifbuttoniscurrentlypressed();
             }
             numberstop.text=""+number;
             stop.text="This stop is "+(number);
